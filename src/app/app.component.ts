@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +8,19 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  constructor(private modalService: NgbModal) { }
+  isBlogPage = false;
+  constructor(private router: Router) {
+
+    this.isBlogPage = this.router.url.startsWith('/blog');
+
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+      )
+      .subscribe(event => {
+        this.isBlogPage =
+          event.urlAfterRedirects === '/blog' ||
+          event.urlAfterRedirects.startsWith('/blog/');
+      });
+  }
 }

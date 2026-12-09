@@ -1,0 +1,67 @@
+[
+    {
+      "id": 1,
+      "title": "Have You Ever Felt Left Out, Even in a Crowd?",
+      "slug": "feeling-left-out-in-a-crowd",
+      "category": "Random Thoughts",
+      "excerpt": "Sometimes, the loneliest feeling comes from being surrounded by people. A reflection on belonging, relationships and self-worth.",
+      "image": "assets/blog/images/thoughts/loneliness.webp",
+      "date": "December 07, 2026",
+      "featured": true,
+      "contentFile": "assets/blog/articles/the-feeling-of-being-left-out.html"
+    },
+    {
+      "id": 2,
+      "title": "A Journey Through the Beautiful Hills of Mount Abu",
+      "slug": "mount-abu-travel-diary",
+      "category": "Travel Diaries",
+      "excerpt": "A little escape into the hills, beautiful landscapes and memorable experiences.",
+      "image": "assets/blog/images/travel/mount-abu.jpg",
+      "date": "December 2026"
+    },
+    {
+      "id": 3,
+      "title": "Exploring the City of Lakes: Udaipur",
+      "slug": "udaipur-travel-diary",
+      "category": "Travel Diaries",
+      "excerpt": "Discovering the charm of Udaipur, its lakes, architecture and Rajasthani food.",
+      "image": "assets/blog/images/travel/udaipur.jpg",
+      "date": "December 2026"
+    },
+    {
+      "id": 4,
+      "title": "Why We Are Sometimes Afraid of Being Judged",
+      "slug": "fear-of-being-judged",
+      "category": "Random Thoughts",
+      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
+      "image": "assets/blog/images/thoughts/loneliness.webp",
+      "date": "Coming soon"
+    },
+    {
+      "id": 5,
+      "title": "Counting Time",
+      "slug": "counting-time",
+      "category": "Random Thoughts",
+      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
+      "image": "assets/blog/images/thoughts/loneliness.webp",
+      "date": "Coming soon"
+    },
+    {
+      "id": 6,
+      "title": "Meaning Of Life",
+      "slug": "meaning-of-life",
+      "category": "Random Thoughts",
+      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
+      "image": "assets/blog/images/thoughts/loneliness.webp",
+      "date": "Coming soon"
+    },
+    {
+      "id": 7,
+      "title": "Now Or Never",
+      "slug": "now-or-never",
+      "category": "Random Thoughts",
+      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
+      "image": "assets/blog/images/thoughts/loneliness.webp",
+      "date": "Coming soon"
+    }
+  ]

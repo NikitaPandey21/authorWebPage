@@ -1,0 +1,254 @@
+
+<section class="blog-page">
+
+  <!-- Hero Section -->
+  <section class="blog-hero">
+  <img
+    class="hero-background"
+    src="assets/blog/images/featured/blog-hero.jpg"
+    alt="Udaipur lake at sunset">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <span class="eyebrow">
+      A COLLECTION OF THOUGHTS & JOURNEYS
+    </span>
+
+    <h1>
+      Words, Wanderings &
+      <span>Everything In Between.</span>
+    </h1>
+
+    <p>
+      Some stories are written, some are lived,
+      and some are discovered along the way.
+    </p>
+
+    <a href="#latest-stories" class="primary-btn">
+      Explore Stories →
+    </a>
+  </div>
+</section>
+
+  <!-- Category Navigation -->
+  <section class="category-section">
+    <div class="section-heading">
+      <span></span>
+      <h2>Explore by Category</h2>
+      <span></span>
+    </div>
+
+    <div class="category-list">
+      <button
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    </div>
+  </section>
+
+  <ng-container *ngIf="selectedCategory === 'All Stories'">
+    <!-- Featured Story -->
+    <section class="featured-section" *ngIf="featuredPost as featured">
+        <div class="featured-image">
+        <img
+            [src]="featuredPost.image"
+            [alt]="featuredPost.title">
+        </div>
+
+        <div class="featured-content">
+        <span class="eyebrow">FEATURED STORY</span>
+
+        <span class="post-category">
+            {{ featuredPost.category }}
+        </span>
+
+        <h2>{{ featuredPost.title }}</h2>
+
+        <p>{{ featuredPost.excerpt }}</p>
+
+        <div class="post-meta">
+            <span>
+              {{ readingTimes[featuredPost.slug] || '...' }}
+              {{ readingTimes[featuredPost.slug] ? 'min read' : '' }}
+            </span>
+            <span>•</span>
+            <span>{{ featuredPost.date }}</span>
+        </div>
+
+        <a
+            [routerLink]="['/blog', featuredPost.slug]"
+            class="text-link">
+            Read the story →
+        </a>
+        </div>
+    </section>
+
+    <!-- Latest Stories -->
+    <section class="latest-section">
+
+        <h2>Latest Stories</h2>
+
+        <div class="blog-grid">
+
+        <div class="stories-grid">
+            <div class="story-card" *ngFor="let post of latestPosts">
+
+            <div class="card-image">
+            <img [src]="post.image" [alt]="post.title">
+            <span class="image-category">{{ post.category }}</span>
+            </div>
+
+            <div class="card-content">
+            <div class="post-meta">
+                <span>{{ post.date }}</span>
+                <span>•</span>
+                <span>
+                  {{ readingTimes[post.slug] || '...' }}
+                  {{ readingTimes[post.slug] ? 'min read' : '' }}
+                </span>
+            </div>
+
+            <h3>{{ post.title }}</h3>
+
+            <p>{{ post.excerpt }}</p>
+
+            <a
+                [routerLink]="['/blog', post.slug]"
+                class="text-link">
+                Read more →
+            </a>
+            </div>
+
+            </div>
+        </div>
+        </div>
+        </section>
+
+        <!-- <div class="empty-state" *ngIf="filteredPosts.length === 0">
+        <h3>More stories are on their way.</h3>
+        <p>Stay tuned for something new.</p>
+        </div> -->
+
+    <!-- Remaining Stories -->
+    <section class="remaining-section" *ngIf="remainingPosts.length > 0">
+
+    <div class="section-heading">
+        <div>
+        <span class="section-subtitle">KEEP EXPLORING</span>
+        <h2>More Stories</h2>
+        </div>
+    </div>
+
+    <div class="stories-grid">
+
+        <article class="story-card" *ngFor="let post of remainingPosts">
+
+        <div class="story-image">
+            <img [src]="post.image" [alt]="post.title">
+        </div>
+
+        <div class="story-content">
+
+            <span class="story-category">
+            {{ post.category }}
+            </span>
+
+            <h3>{{ post.title }}</h3>
+
+            <p>{{ post.excerpt }}</p>
+
+            <div class="story-meta">
+            <span>{{ post.date }}</span>
+            <span>
+              {{ readingTimes[post.slug] || '...' }}
+              {{ readingTimes[post.slug] ? 'min read' : '' }}
+            </span>
+            </div>
+
+            <a [routerLink]="['/blog', post.slug]" class="read-more">
+            Read Story →
+            </a>
+
+        </div>
+
+        </article>
+
+    </div>
+
+    </section>
+
+</ng-container>
+
+<!-- Individual Category View -->
+<ng-container *ngIf="selectedCategory !== 'All Stories'">
+
+  <section class="category-stories">
+
+    <div class="category-heading">
+      <span class="section-subtitle">EXPLORE THE JOURNAL</span>
+      <h2>{{ selectedCategory }}</h2>
+      <p>Stories, thoughts and experiences collected in one place.</p>
+    </div>
+
+    <div class="category-stories-grid">
+
+      <article class="story-card" *ngFor="let post of categoryPosts">
+
+        <div class="story-image">
+          <a [routerLink]="['/blog', post.slug]" class="image-link">
+          <img [src]="post.image" [alt]="post.title">
+          </a>
+        </div>
+
+        <div class="story-content">
+          <span class="story-category">{{ post.category }}</span>
+
+          <h3>{{ post.title }}</h3>
+
+          <p>{{ post.excerpt }}</p>
+
+          <div class="story-meta">
+            <span>{{ post.date }}</span>
+            <span>
+              {{ readingTimes[post.slug] || '...' }}
+              {{ readingTimes[post.slug] ? 'min read' : '' }}
+            </span>
+          </div>
+
+          <a [routerLink]="['/blog', post.slug]" class="read-more">
+            Read Story →
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+
+    <p *ngIf="categoryPosts.length === 0" class="no-stories">
+      No stories available in this category yet.
+    </p>
+
+  </section>
+
+</ng-container>
+
+  <!-- About the Journal -->
+  <section class="journal-note">
+    <span class="eyebrow">A LITTLE ABOUT THIS SPACE</span>
+    <h2>Beyond the Pages of a Book</h2>
+
+    <p>
+      This is my little corner of the internet where I share
+      thoughts, stories, travel experiences and everything
+      that inspires me along the way.
+    </p>
+
+    <a routerLink="/about" class="text-link">
+      A little more about me →
+    </a>
+  </section>
+
+</section>

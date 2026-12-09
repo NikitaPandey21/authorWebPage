@@ -5,6 +5,8 @@ import { BookDetailComponent } from './book-detail/book-detail.component';
 import { AboutComponent } from './about/about.component';
 import { ContactUsComponent } from './contact-us/contact-us.component'
 import { NotFoundComponent } from './not-found/not-found.component'
+import { BlogHomeComponent } from './blog/pages/blog-home/blog-home.component'
+import { BlogArticleComponent } from './blog/pages/blog-article/blog-article.component'
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' }, 
@@ -12,6 +14,8 @@ const routes: Routes = [
   { path: 'books', component: BookDetailComponent },
   { path: 'about', component: AboutComponent },
   { path: 'contact', component: ContactUsComponent },
+  { path: 'blog', component: BlogHomeComponent},
+  { path: 'blog/:slug', component: BlogArticleComponent},
   { path: '**', component: NotFoundComponent }
 ];
 

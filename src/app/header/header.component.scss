@@ -270,3 +270,47 @@
     font-size: 0.9rem;
   }
 }
+
+
+
+/* =========================================
+   BLOG PAGE HEADER THEME ONLY
+========================================= */
+
+.app-header-wrapper.blog-header {
+  background: transparent;
+  box-shadow: none;
+  border-bottom: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.blog-header .app-author a {
+  color: #fff8f3;
+  background: none;
+  -webkit-text-fill-color: #fff8f3;
+}
+
+.blog-header .app-menu a {
+  color: #fff8f3;
+}
+
+.blog-header .app-menu a:hover,
+.blog-header .app-menu a.active {
+  color: #f5cfc8;
+}
+
+.blog-header .app-menu a::after {
+  background: #f5cfc8;
+}
+
+.blog-header .app-link i {
+  color: #fff8f3;
+}
+
+.blog-header .menu-toggle {
+  color: #fff8f3;
+}

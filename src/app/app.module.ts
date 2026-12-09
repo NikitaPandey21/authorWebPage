@@ -10,6 +10,9 @@ import { HeaderComponent } from './header/header.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NotFoundComponent } from './not-found/not-found.component';
+import { BlogHomeComponent } from './blog/pages/blog-home/blog-home.component';
+import { HttpClientModule } from '@angular/common/http';
+import { BlogArticleComponent } from './blog/pages/blog-article/blog-article.component';
 
 @NgModule({
   declarations: [
@@ -19,14 +22,17 @@ import { NotFoundComponent } from './not-found/not-found.component';
     AboutComponent,
     HeaderComponent,
     ContactUsComponent,
-    NotFoundComponent
+    NotFoundComponent,
+    BlogHomeComponent,
+    BlogArticleComponent
   ],
   imports: [
     BrowserModule,
     NgbModule,
     NgbCarouselModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,0 +1,130 @@
+
+<div class="blog-article-page">
+    <!-- Back Button -->
+  <div class="article-back">
+    <a routerLink="/blog" aria-label="Back to blog">
+      <span class="back-arrow">←</span>
+      <span>Back to Stories</span>
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Loading story...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Loading story...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <ng-container *ngIf="post && !loading">
+
+    <header class="article-header">
+
+      <span class="article-category">
+        {{ post.category }}
+      </span>
+
+      <h1>{{ post.title }}</h1>
+
+      <div class="article-meta">
+        <span>{{ post.date }}</span>
+        <span>•</span>
+        <span>{{ readingTime }} min read</span>
+      </div>
+
+      <img
+        class="article-cover"
+        [src]="post.image"
+        [alt]="post.title">
+
+    </header>
+
+    <article
+      class="article-body"
+      [innerHTML]="articleContent">
+    </article>
+
+    <div class="back-to-blog">
+      <a routerLink="/blog">← Back to all stories</a>
+    </div>
+
+
+    <!-- Share Button -->
+
+    <div class="article-share-bottom">
+    <button class="share-main-button" (click)="isShareMenuOpen = true">
+    <span>↗</span> Share this story
+    </button>
+    </div>
+
+    <!-- Share Popup -->
+    <div class="share-overlay"
+        *ngIf="isShareMenuOpen"
+        (click)="isShareMenuOpen = false">
+
+    <div class="share-popup" (click)="$event.stopPropagation()">
+
+    <button class="share-close"
+            (click)="isShareMenuOpen = false">
+        ×
+    </button>
+
+    <h2>Share this story</h2>
+    <p>Enjoyed reading? Share it with someone.</p>
+
+    <div class="share-options">
+
+        <a [href]="'https://api.whatsapp.com/send?text=' + encodedTitle + '%20' + encodedUrl"
+            target="_blank" rel="noopener noreferrer"
+            class="share-option">
+        <span class="share-icon whatsapp">W</span>
+        WhatsApp
+        </a>
+
+        <a [href]="'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl"
+            target="_blank" rel="noopener noreferrer"
+            class="share-option">
+        <span class="share-icon facebook">f</span>
+        Facebook
+        </a>
+
+        <a [href]="'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl"
+            target="_blank" rel="noopener noreferrer"
+            class="share-option">
+        <span class="share-icon linkedin">in</span>
+        LinkedIn
+        </a>
+
+        <a [href]="'https://twitter.com/intent/tweet?text=' + encodedTitle + '&url=' + encodedUrl"
+            target="_blank" rel="noopener noreferrer"
+            class="share-option">
+        <span class="share-icon twitter">𝕏</span>
+        X
+        </a>
+
+    </div>
+
+    <button class="copy-link-button" (click)="copyArticleLink()">
+        <span>▣</span> Copy article link
+    </button>
+
+    <p class="copied-message" *ngIf="copiedMessage">
+        {{ copiedMessage }}
+    </p>
+
+    </div>
+    </div>
+
+
+
+  </ng-container>
+
+</div>
