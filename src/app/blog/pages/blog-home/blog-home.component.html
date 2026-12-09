@@ -16,8 +16,8 @@
     </span>
 
     <h1>
-      Words, Wanderings &
-      <span>Everything In Between.</span>
+      Little Thoughts, Deeper Emotions
+      <span> & Stories Untold.</span>
     </h1>
 
     <p>
@@ -25,9 +25,11 @@
       and some are discovered along the way.
     </p>
 
-    <a href="#latest-stories" class="primary-btn">
+    <button type="button"
+            class="primary-btn"
+            (click)="scrollToLatest()">
       Explore Stories →
-    </a>
+    </button>
   </div>
 </section>
 
@@ -87,7 +89,7 @@
     </section>
 
     <!-- Latest Stories -->
-    <section class="latest-section">
+    <section id="latest-stories" class="latest-section">
 
         <h2>Latest Stories</h2>
 
@@ -190,7 +192,7 @@
     <div class="category-heading">
       <span class="section-subtitle">EXPLORE THE JOURNAL</span>
       <h2>{{ selectedCategory }}</h2>
-      <p>Stories, thoughts and experiences collected in one place.</p>
+      <p>{{ categorySubtitle }}</p>
     </div>
 
     <div class="category-stories-grid">

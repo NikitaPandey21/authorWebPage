@@ -1,18 +1,19 @@
-/* ===== HEADER WRAPPER ===== */
+
+/* =========================================
+   HEADER WRAPPER
+========================================= */
+
 .app-header-wrapper {
   position: sticky;
   top: 0;
   z-index: 50;
 
-  /* SHINY BLACK */
-  background:
-    linear-gradient(
-      180deg,
-      rgba(7, 7, 7, 0.95),
-      rgba(8, 8, 8, 0.95)
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 7, 0.95),
+    rgba(8, 8, 8, 0.95)
+  );
 
-  /* subtle shine highlight */
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 10px 30px rgba(0, 0, 0, 0.6);
@@ -24,13 +25,20 @@
 }
 
 
-/* ===== HEADER ===== */
+/* =========================================
+   HEADER LAYOUT
+========================================= */
+
 .app-header {
   max-width: 1400px;
   margin: auto;
 }
 
-/* ===== AUTHOR NAME ===== */
+
+/* =========================================
+   AUTHOR NAME
+========================================= */
+
 .app-author a {
   font-family: 'Playfair Display', serif;
   font-size: 1.8rem;
@@ -43,6 +51,7 @@
     #c5b78e,
     #f8e8b4
   );
+
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -54,7 +63,27 @@
   opacity: 0.85;
 }
 
-/* ===== MENU ===== */
+.cover-link {
+  text-decoration: none;
+  display: inline-block;
+
+  transition:
+    transform 0.25s ease,
+    letter-spacing 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.cover-link:hover {
+  transform: scale(0.96);
+  letter-spacing: -0.5px;
+  opacity: 0.85;
+}
+
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
 .app-menu ul {
   display: flex;
   gap: 2.2rem;
@@ -71,7 +100,6 @@
   transition: color 0.3s ease;
 }
 
-/* hover underline */
 .app-menu a::after {
   content: "";
   position: absolute;
@@ -91,7 +119,6 @@
   width: 100%;
 }
 
-/* active route */
 .app-menu a.active {
   color: #c5b78e;
 }
@@ -100,15 +127,21 @@
   width: 100%;
 }
 
-/* ===== SOCIAL ICONS ===== */
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
 .app-link ul {
   display: flex;
-  gap: 1.05rem; /* controls spacing */
+  gap: 1.05rem;
 }
 
 .app-link i {
   font-size: 1.35rem;
-  transition: transform 0.25s ease, filter 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
 }
 
 .app-link a {
@@ -121,166 +154,50 @@
   justify-content: center;
 }
 
-/* subtle lift on hover */
 .app-link i:hover {
   transform: translateY(-3px) scale(1.05);
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
 }
 
-/* Cover-link */
 
-.cover-link {
-  text-decoration: none;
-  color: #f2f2f2;
-  display: inline-block;
+/* =========================================
+   HAMBURGER BUTTON
+========================================= */
 
-  transition:
-    transform 0.25s ease,
-    letter-spacing 0.25s ease,
-    opacity 0.25s ease;
-}
-
-.cover-link:hover {
-  transform: scale(0.96);        /* pinch in */
-  letter-spacing: -0.5px;        /* squeeze text slightly */
-  opacity: 0.85;
-}
-
-
-/* Mobile layout */
-
-@media (max-width: 992px) {
-
-  /* HEADER WRAPPER */
-  .app-header-wrapper {
-    position: sticky;
-    top: 0;
-  }
-
-  /* HEADER LAYOUT */
-  .app-header {
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 1rem;
-    padding: 1.2rem 1rem;
-    text-align: center;
-  }
-
-  /* AUTHOR NAME */
-  .app-author {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .app-author a {
-    font-size: 1.6rem;
-    letter-spacing: 1.2px;
-  }
-
-  /* MENU */
-  .app-menu {
-    width: 100%;
-  }
-
-  .app-menu ul {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1.2rem;
-  }
-
-  .app-menu a {
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-  }
-
-  /* SOCIAL ICONS */
-  .app-link {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  .app-link ul {
-    gap: 1.6rem; /* more breathing space */
-  }
-
-  .app-link i {
-    font-size: 1.3rem;
-  }
-
-  /* DISABLE HOVER PINCH ON TOUCH */
-  .cover-link:hover {
-    transform: none;
-    letter-spacing: normal;
-    opacity: 1;
-  }
-}
-
-// mobile menu
-/* ===== HAMBURGER BUTTON ===== */
 .menu-toggle {
   background: transparent;
   border: none;
   color: #f2f2f2;
   font-size: 1.8rem;
   display: none;
-  z-index: 60;
+  z-index: 10002;
   transition: transform 0.3s ease;
+  cursor: pointer;
 }
 
 .menu-toggle:hover {
   transform: scale(1.1);
 }
 
-/* ===== MOBILE ===== */
-@media (max-width: 992px) {
 
-  /* show hamburger */
-  .menu-toggle {
-    display: block;
-    position: absolute;
-    right: 1.2rem;
-    top: 1.4rem;
-  }
+/* =========================================
+   MENU OVERLAY
+========================================= */
 
-  /* collapse menu container */
-  .app-menu {
-    width: 100%;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
-  }
-
-  /* when open */
-  .app-menu.open {
-    max-height: 300px; /* enough for links */
-  }
-
-  /* menu list vertical */
-  .app-menu ul {
-    flex-direction: column;
-    align-items: center;
-    gap: 1.4rem;
-    padding-top: 0.8rem;
-  }
-
-  .app-menu a {
-    font-size: 0.9rem;
-  }
+.menu-overlay {
+  display: none;
 }
 
 
-
 /* =========================================
-   BLOG PAGE HEADER THEME ONLY
+   BLOG PAGE HEADER THEME
 ========================================= */
 
 .app-header-wrapper.blog-header {
   background: transparent;
   box-shadow: none;
   border-bottom: none;
+
   position: absolute;
   top: 0;
   left: 0;
@@ -307,10 +224,180 @@
   background: #f5cfc8;
 }
 
-.blog-header .app-link i {
+.blog-header .menu-toggle {
   color: #fff8f3;
 }
 
-.blog-header .menu-toggle {
-  color: #fff8f3;
+
+/* =========================================
+   MOBILE HEADER & NAVIGATION
+========================================= */
+
+@media (max-width: 992px) {
+
+  /* Header layout */
+  .app-header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    /* Important: prevents fixed drawer positioning issues */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .app-header {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    padding: 1rem 1.2rem !important;
+    position: relative;
+    gap: 0;
+  }
+
+  /* Author name on left */
+  .app-author {
+    width: auto !important;
+    justify-content: flex-start !important;
+  }
+
+  .app-author a {
+    font-size: 1.5rem;
+  }
+
+  /* Hide social icons completely */
+  .app-link {
+    display: none !important;
+  }
+
+  /* Hamburger stays visible at top-right */
+  .menu-toggle {
+    display: block !important;
+    position: fixed !important;
+    top: 12px !important;
+    right: 18px !important;
+    z-index: 10003 !important;
+
+    background: transparent;
+    border: none;
+    padding: 4px;
+    color: #f2f2f2;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto !important;
+  }
+
+  /* Dark overlay covers the remaining 25% */
+  .menu-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 10000 !important;
+    background: rgba(0, 0, 0, 0.65);
+    cursor: pointer;
+    pointer-events: auto !important;
+  }
+
+  /* Drawer */
+  .app-menu {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 75vw !important;
+    max-width: 420px;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    z-index: 10001 !important;
+    background: #101010;
+
+    padding: 5.5rem 2rem 2rem !important;
+
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    background: linear-gradient(
+      145deg,
+      #24211d,
+      #171512
+    );
+    border-left: 1px solid rgba(197, 183, 142, 0.25);
+  }
+
+  .app-menu.open {
+    transform: translateX(0) !important;
+  }
+
+  /* Navigation starts at the top */
+  .app-menu ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 1.8rem !important;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .app-menu li {
+    display: block;
+    margin: 0 !important;
+  }
+
+  .app-menu a {
+    font-size: 1rem;
+    color: #f2f2f2;
+    letter-spacing: 1.5px;
+  }
+
+  /* Blog drawer theme */
+  .blog-header .app-menu {
+    background: linear-gradient(
+      145deg,
+      #fff8f3,
+      #f3e5df
+    );
+    border-left: 1px solid rgba(150, 105, 95, 0.18);
+  }
+
+  .blog-header .app-menu a {
+    color: #493832;
+  }
+
+  /* Blog active and hover links */
+  .blog-header .app-menu a:hover,
+  .blog-header .app-menu a.active {
+    color: #a66f68;
+  }
+
+  .blog-header .app-menu a::after {
+    background: #c58e86;
+  }
+
+  .blog-header .menu-toggle {
+    color: #fff8f3;
+  }
+}
+/* =========================================
+   OVERLAY ANIMATION
+========================================= */
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

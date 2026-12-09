@@ -95,4 +95,25 @@ export class BlogHomeComponent implements OnInit {
       .filter(post => post.category === this.selectedCategory)
       .sort((a, b) => b.id - a.id);
   }
+
+  get categorySubtitle(): string {
+    switch (this.selectedCategory) {
+      case 'Travel Diaries':
+        return "From unfamiliar streets to beautiful escapes, every place leaves a story.";
+
+      case 'Random Thoughts':
+        return "Thoughts, emotions and perspectives on the little things that shape life.";
+
+      default:
+        return "Stories, thoughts and experiences collected in one place.";
+    }
+    }
+
+  scrollToLatest(): void {
+    document.getElementById('latest-stories')
+      ?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+  }
 }
