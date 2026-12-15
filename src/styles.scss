@@ -89,3 +89,7 @@ $desktop-large: 1400px;
 .linkedin-icon {
   color: #0A66C2;
 }
+
+html {
+  scroll-behavior: auto !important;
+}
