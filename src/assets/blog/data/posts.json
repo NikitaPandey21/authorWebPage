@@ -12,56 +12,12 @@
     },
     {
       "id": 2,
-      "title": "A Journey Through the Beautiful Hills of Mount Abu",
-      "slug": "mount-abu-travel-diary",
-      "category": "Travel Diaries",
-      "excerpt": "A little escape into the hills, beautiful landscapes and memorable experiences.",
-      "image": "assets/blog/images/travel/mount-abu.jpg",
-      "date": "December 2026"
-    },
-    {
-      "id": 3,
-      "title": "Exploring the City of Lakes: Udaipur",
-      "slug": "udaipur-travel-diary",
+      "title": "The Tales of the City of Lakes: Udaipur",
+      "slug": "lake-city-udaipur",
       "category": "Travel Diaries",
       "excerpt": "Discovering the charm of Udaipur, its lakes, architecture and Rajasthani food.",
-      "image": "assets/blog/images/travel/udaipur.jpg",
-      "date": "December 2026"
-    },
-    {
-      "id": 4,
-      "title": "Why We Are Sometimes Afraid of Being Judged",
-      "slug": "fear-of-being-judged",
-      "category": "Random Thoughts",
-      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
-      "image": "assets/blog/images/thoughts/loneliness.webp",
-      "date": "Coming soon"
-    },
-    {
-      "id": 5,
-      "title": "Counting Time",
-      "slug": "counting-time",
-      "category": "Random Thoughts",
-      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
-      "image": "assets/blog/images/thoughts/loneliness.webp",
-      "date": "Coming soon"
-    },
-    {
-      "id": 6,
-      "title": "Meaning Of Life",
-      "slug": "meaning-of-life",
-      "category": "Random Thoughts",
-      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
-      "image": "assets/blog/images/thoughts/loneliness.webp",
-      "date": "Coming soon"
-    },
-    {
-      "id": 7,
-      "title": "Now Or Never",
-      "slug": "now-or-never",
-      "category": "Random Thoughts",
-      "excerpt": "Understanding how the fear of other people’s opinions influences the decisions we make.",
-      "image": "assets/blog/images/thoughts/loneliness.webp",
-      "date": "Coming soon"
+      "image": "assets/blog/images/travel/city-palace.jpg",
+      "date": "December 16, 2026",
+      "contentFile": "assets/blog/articles/city-of-lakes.html"
     }
   ]
